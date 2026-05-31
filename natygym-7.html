@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-title" content="NatyGym"/>
+<meta name="theme-color" content="#07090d"/>
+<title>NATYGYM</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--c:#00e5ff;--c2:#00b4d8;--bl:#0077b6;--bg:#07090d;--bg2:#0b0f16;--bg3:#0e1117;--bd:#1a2e3a;--tx:#e8f4f8;--mu:#2a6a7a;--gr:#34d399;--ye:#fbbf24;--re:#f87171;--pu:#a78bfa;--ins:inset 0 0 0 1000px #0e1117;}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-thumb{background:#1e3a4a;border-radius:2px;}
+input,select,textarea{color:var(--tx)!important;-webkit-text-fill-color:var(--tx)!important;background-color:#0e1117!important;-webkit-box-shadow:var(--ins)!important;box-shadow:var(--ins)!important;opacity:1!important;}
+input:-webkit-autofill{-webkit-box-shadow:var(--ins)!important;-webkit-text-fill-color:var(--tx)!important;}
+input::placeholder,textarea::placeholder{color:#1e4a5a!important;-webkit-text-fill-color:#1e4a5a!important;}
+select option{background:#0e1117!important;color:var(--tx)!important;}
+.hdr{background:linear-gradient(180deg,#0d1821,var(--bg));border-bottom:1px solid #0f1e28;padding:14px 14px 0;position:sticky;top:0;z-index:100;}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:4px;color:var(--c);line-height:1;}
+.logo-s{font-size:9px;color:#1e5a6a;letter-spacing:3px;margin-top:1px;font-weight:600;}
+.ava{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--c2),var(--bl));display:flex;align-items:center;justify-content:center;font-size:17px;}
+.nav{display:flex;margin-top:10px;overflow-x:auto;}
+.nb{flex:1;min-width:60px;padding:9px 2px 7px;border:none;background:transparent;color:#2a5a6a;font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;letter-spacing:.5px;cursor:pointer;text-transform:uppercase;border-top:2px solid transparent;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .2s;white-space:nowrap;}
+.nb.on{color:var(--c);border-top-color:var(--c);}
+.nb-i{font-size:15px;}
+.main{max-width:500px;margin:0 auto;padding:16px 13px 80px;}
+.sec{font-size:10px;letter-spacing:3px;color:var(--mu);text-transform:uppercase;font-weight:600;margin-bottom:10px;}
+.fl{font-size:10px;color:var(--mu);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;font-weight:600;}
+.fi{width:100%;background:transparent;color:var(--tx);border:1.5px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:15px;font-family:'Barlow',sans-serif;outline:none;-webkit-text-fill-color:var(--tx);caret-color:var(--c);-webkit-box-shadow:var(--ins);box-shadow:var(--ins);appearance:none;-webkit-appearance:none;transition:border-color .2s;}
+.fi:focus{border-color:var(--c2);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.btn{width:100%;padding:13px;background:linear-gradient(135deg,var(--c2),var(--bl));border:none;color:#fff;border-radius:10px;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;letter-spacing:1.5px;cursor:pointer;transition:all .2s;}
+.btn:active{opacity:.85;}
+.btn-sm{padding:8px 14px;background:linear-gradient(135deg,var(--c2),var(--bl));border:none;color:#fff;border-radius:8px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-red{padding:6px 12px;background:#2a0a0a;border:1px solid #5a1a1a;color:var(--re);border-radius:8px;font-size:12px;cursor:pointer;}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:14px;}
+.sb{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:11px 10px;text-align:center;}
+.sv{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:1px;line-height:1;}
+.sl{font-size:9px;color:var(--mu);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+.ss{font-size:10px;margin-top:3px;font-family:'Barlow',sans-serif;}
+.ib{height:6px;border-radius:3px;background:linear-gradient(to right,#60a5fa 25%,var(--gr) 25% 50%,var(--ye) 50% 75%,var(--re) 75%);position:relative;margin:8px 0 4px;}
+.im{position:absolute;top:-4px;width:3px;height:14px;background:#fff;border-radius:2px;transform:translateX(-50%);}
+.ot{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.ob{padding:7px 11px;border:1.5px solid var(--bd);border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;font-family:'Barlow Condensed',sans-serif;letter-spacing:.5px;background:transparent;color:#4a8a9a;transition:all .2s;}
+.ob.on{background:var(--c2);border-color:var(--c2);color:#fff;}
+/* Day cards */
+.dc{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;overflow:hidden;}
+.dh{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:linear-gradient(135deg,#0d1e2a,var(--bg2));}
+.dt{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--c);}
+.ds{font-size:10px;color:var(--mu);margin-top:1px;}
+.db{padding:12px;border-top:1px solid #0f1e28;display:none;}
+.db.op{display:block;}
+.ar{color:var(--mu);font-size:11px;transition:transform .2s;}
+.ar.op{transform:rotate(180deg);}
+/* Exercise row */
+.ex-row{background:#0a1018;border:1px solid #1a2a3a;border-radius:10px;padding:10px 12px;margin-bottom:8px;}
+.ex-row-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
+.ex-num{font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--c);margin-right:8px;}
+/* Meal cards */
+.mc{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;overflow:hidden;}
+.mh{padding:10px 13px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;}
+.mt{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--gr);}
+.mk{font-size:10px;color:var(--mu);}
+.mb{padding:10px 13px;border-top:1px solid #0f1e28;display:none;}
+.mb.op{display:block;}
+.fr{padding:5px 0;border-bottom:1px solid #0a1620;font-size:13px;}
+.fr:last-child{border-bottom:none;}
+.fn{color:var(--tx);}
+.fi2{font-size:10px;color:var(--mu);margin-top:1px;}
+/* Chat */
+#chat-msgs{height:calc(100vh - 280px);overflow-y:auto;padding:10px 0;}
+.msg-u{display:flex;justify-content:flex-end;margin-bottom:10px;}
+.msg-a{display:flex;justify-content:flex-start;margin-bottom:10px;}
+.bubble-u{background:linear-gradient(135deg,var(--c2),var(--bl));color:#fff;padding:10px 14px;border-radius:16px 16px 4px 16px;max-width:80%;font-size:14px;line-height:1.5;}
+.bubble-a{background:var(--bg2);border:1px solid var(--bd);color:var(--tx);padding:10px 14px;border-radius:16px 16px 16px 4px;max-width:85%;font-size:14px;line-height:1.6;}
+.chat-inp-wrap{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--bd);padding:10px 14px;display:flex;gap:8px;max-width:500px;margin:0 auto;}
+.chat-inp{flex:1;background:#0e1117;border:1.5px solid var(--bd);border-radius:10px;padding:10px 12px;color:var(--tx);font-size:14px;font-family:'Barlow',sans-serif;outline:none;resize:none;}
+.send-btn{background:linear-gradient(135deg,var(--c2),var(--bl));border:none;border-radius:10px;width:44px;height:44px;color:#fff;font-size:20px;cursor:pointer;flex-shrink:0;}
+.typing{display:flex;gap:4px;align-items:center;padding:8px 0;}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--mu);animation:bounce .8s infinite;}
+.dot:nth-child(2){animation-delay:.15s;}
+.dot:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+/* Alarma */
+.tip{background:#0d1e10;border:1px solid #1a4a2a;border-radius:10px;padding:11px 13px;margin-bottom:8px;}
+.tit{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--gr);margin-bottom:5px;letter-spacing:.5px;}
+.ttx{font-size:12px;color:#7acc8a;line-height:1.6;}
+.warn{background:#1e1200;border:1px solid #3a2a00;border-radius:10px;padding:11px 13px;margin-bottom:8px;}
+.wt{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--ye);margin-bottom:5px;}
+.wx{font-size:12px;color:#aa8830;line-height:1.6;}
+.info{background:#0d0e1e;border:1px solid #1a1a4a;border-radius:10px;padding:11px 13px;margin-bottom:8px;}
+.it{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--pu);margin-bottom:5px;}
+.ix{font-size:12px;color:#8888cc;line-height:1.6;}
+.sumbox{background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px 13px;margin-bottom:12px;}
+.hidden{display:none!important;}
+.saved-badge{display:inline-block;background:#0d1e10;border:1px solid #1a4a2a;color:var(--gr);font-size:10px;padding:2px 8px;border-radius:10px;margin-left:8px;font-family:'Barlow Condensed',sans-serif;}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <div><div class="logo">NATYGYM</div><div class="logo-s" id="greet">TU ENTRENADOR PERSONAL</div></div>
+    <div class="ava">💪</div>
+  </div>
+  <div class="nav">
+    <button class="nb on" onclick="goTab('perfil',this)"><span class="nb-i">👤</span>PERFIL</button>
+    <button class="nb" onclick="goTab('rutina',this)"><span class="nb-i">🏋️</span>RUTINA</button>
+    <button class="nb" onclick="goTab('nut',this)"><span class="nb-i">🥗</span>NUTRICIÓN</button>
+    <button class="nb" onclick="goTab('chat',this)"><span class="nb-i">🤖</span>COACH IA</button>
+    <button class="nb" onclick="goTab('rec',this)"><span class="nb-i">⏰</span>ALARMA</button>
+  </div>
+</div>
+
+<div class="main" id="main-content">
+
+<!-- ══════ PERFIL ══════ -->
+<div id="tab-perfil">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <div class="sec" style="margin-bottom:0;">Datos personales</div>
+    <span class="saved-badge" id="save-badge" style="display:none;">✓ Guardado</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:10px;margin-bottom:11px;">
+    <div><div class="fl">Nombre</div><input class="fi" type="text" id="pn" placeholder="Tu nombre" oninput="autoSave()"/></div>
+    <div><div class="fl">Género</div>
+      <select class="fi" id="pg" style="width:84px;" onchange="autoSave();calcS()">
+        <option value="M">♂ Masc</option><option value="F">♀ Fem</option>
+      </select>
+    </div>
+  </div>
+  <div class="g3" style="margin-bottom:11px;">
+    <div><div class="fl">Edad</div><input class="fi" type="number" id="pe" placeholder="25" oninput="autoSave();calcS()"/></div>
+    <div><div class="fl">Peso (kg)</div><input class="fi" type="number" id="pp" placeholder="70" oninput="autoSave();calcS()"/></div>
+    <div><div class="fl">Altura (cm)</div><input class="fi" type="number" id="pa" placeholder="170" oninput="autoSave();calcS()"/></div>
+  </div>
+  <div style="margin-bottom:12px;">
+    <div class="fl" style="margin-bottom:7px;">Tiempo entrenando</div>
+    <div class="ot" id="nivel-btns">
+      <button class="ob on" onclick="setNivel('novato',this)">🌱 Nunca / &lt;3 meses</button>
+      <button class="ob" onclick="setNivel('intermedio',this)">⚡ 3–12 meses</button>
+      <button class="ob" onclick="setNivel('avanzado',this)">🔥 +1 año</button>
+    </div>
+  </div>
+  <div style="margin-bottom:14px;">
+    <div class="fl" style="margin-bottom:7px;">Objetivo principal</div>
+    <div class="ot" id="obj-btns">
+      <button class="ob" onclick="setObj('bajar',this)">🔥 Bajar peso</button>
+      <button class="ob on" onclick="setObj('tonificar',this)">⚡ Tonificar</button>
+      <button class="ob" onclick="setObj('musculo',this)">💪 Ganar músculo</button>
+      <button class="ob" onclick="setObj('resistencia',this)">🫀 Resistencia</button>
+      <button class="ob" onclick="setObj('salud',this)">🌿 Salud general</button>
+    </div>
+  </div>
+  <div style="margin-bottom:18px;">
+    <div class="fl">Nivel de actividad diaria</div>
+    <select class="fi" id="pact" onchange="autoSave();calcS()">
+      <option value="1.2">Muy sedentario</option>
+      <option value="1.375">Poco activo</option>
+      <option value="1.55" selected>Moderadamente activo</option>
+      <option value="1.725">Muy activo</option>
+      <option value="1.9">Extremadamente activo</option>
+    </select>
+  </div>
+  <button class="btn" onclick="guardar()">GUARDAR Y VER MI PLAN →</button>
+  <div id="metricas" class="hidden" style="margin-top:20px;">
+    <div class="sec">Tus métricas</div>
+    <div class="info" id="plan-asignado" style="margin-bottom:10px;"></div>
+    <div class="g2" style="margin-bottom:8px;">
+      <div class="sb"><div class="sv" id="s-imc">—</div><div class="sl">IMC</div><div class="ss" id="s-imc-l"></div></div>
+      <div class="sb"><div class="sv" style="color:var(--c);" id="s-ideal">—</div><div class="sl">Peso ideal (kg)</div><div class="ss" id="s-ideal-r" style="color:var(--mu);"></div></div>
+    </div>
+    <div class="g2" style="margin-bottom:8px;">
+      <div class="sb"><div class="sv" style="color:var(--pu);" id="s-tmb">—</div><div class="sl">Cal. basales</div></div>
+      <div class="sb"><div class="sv" style="color:var(--ye);" id="s-tdee">—</div><div class="sl">Cal. totales/día</div></div>
+    </div>
+    <div class="card" style="margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;font-size:9px;color:var(--mu);margin-bottom:3px;">
+        <span>Bajo &lt;18.5</span><span>Normal</span><span>Sobre</span><span>Obeso</span>
+      </div>
+      <div class="ib"><div class="im" id="imc-dot" style="left:50%;"></div></div>
+      <div style="font-size:11px;text-align:center;margin-top:6px;" id="s-imc-m"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ RUTINA MANUAL ══════ -->
+<div id="tab-rutina" class="hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <div class="sec" style="margin-bottom:0;">Mi rutina semanal</div>
+    <button class="btn-sm" onclick="addEjercicioRapido()">+ Añadir</button>
+  </div>
+  <div id="rutina-dias"></div>
+</div>
+
+<!-- ══════ NUTRICIÓN ══════ -->
+<div id="tab-nut" class="hidden">
+  <div id="nut-warn" class="warn"><div class="wt">⚠️ Completa tu perfil primero</div><div class="wx">Guarda tus datos para ver tu plan nutricional personalizado.</div></div>
+  <div id="nut-body" class="hidden">
+    <div class="sumbox" id="nut-sum"></div>
+    <div class="sec">Plan de alimentación diaria</div>
+    <div id="nut-comidas"></div>
+    <div class="tip" id="nut-tip"></div>
+  </div>
+</div>
+
+<!-- ══════ COACH IA ══════ -->
+<div id="tab-chat" class="hidden" style="padding-bottom:80px;">
+  <div class="info" style="margin-bottom:12px;">
+    <div class="it">🤖 Coach NatyGym IA</div>
+    <div class="ix">Experto en entrenamiento, nutrición, suplementación y bienestar. Pregúntame lo que quieras.</div>
+  </div>
+  <div id="chat-msgs"></div>
+  <div style="height:70px;"></div>
+</div>
+
+<!-- ══════ ALARMA ══════ -->
+<div id="tab-rec" class="hidden">
+  <div class="sec">Recordatorio de entrenamiento</div>
+
+  <div class="info" style="margin-bottom:14px;">
+    <div class="it">📱 ¿Cómo funciona?</div>
+    <div class="ix">Selecciona tu hora y días. La app creará un enlace especial que puedes agregar a tu calendario del celular con alarma nativa. También puedes copiar el recordatorio a WhatsApp para que te lo envíes a ti mismo.</div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px;">
+    <div class="fl" style="margin-bottom:8px;">¿A qué hora entrenas?</div>
+    <input type="time" id="rec-hora" class="fi" style="font-size:22px;text-align:center;letter-spacing:3px;" oninput="saveRec();updateRecPreview()"/>
+  </div>
+
+  <div class="card" style="margin-bottom:12px;">
+    <div class="fl" style="margin-bottom:8px;">Días de entrenamiento</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;" id="dias-sel">
+      <button class="ob" onclick="toggleDia(this,'Lun')">Lun</button>
+      <button class="ob" onclick="toggleDia(this,'Mar')">Mar</button>
+      <button class="ob" onclick="toggleDia(this,'Mié')">Mié</button>
+      <button class="ob" onclick="toggleDia(this,'Jue')">Jue</button>
+      <button class="ob" onclick="toggleDia(this,'Vie')">Vie</button>
+      <button class="ob" onclick="toggleDia(this,'Sáb')">Sáb</button>
+      <button class="ob" onclick="toggleDia(this,'Dom')">Dom</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:12px;">
+    <div class="fl" style="margin-bottom:6px;">Mensaje motivacional</div>
+    <input type="text" id="rec-msg" class="fi" placeholder="¡Es hora de entrenar, campeón! 💪" maxlength="80" oninput="saveRec();updateRecPreview()"/>
+  </div>
+
+  <!-- Opciones de recordatorio -->
+  <div class="sec" style="margin-top:4px;">Elige cómo quieres que te recuerde</div>
+
+  <!-- Opción 1: Calendario -->
+  <div class="card" style="margin-bottom:10px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="font-size:24px;">📅</span>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--c);">Agregar al Calendario</div>
+        <div style="font-size:11px;color:var(--mu);">Alarma nativa del celular — la más confiable</div>
+      </div>
+    </div>
+    <button class="btn" onclick="abrirCalendario()" style="background:linear-gradient(135deg,#1a8a3a,#0d5a25);">📅 ABRIR EN CALENDARIO</button>
+  </div>
+
+  <!-- Opción 2: WhatsApp recordatorio -->
+  <div class="card" style="margin-bottom:10px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="font-size:24px;">💬</span>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:#25d366;">Enviarme por WhatsApp</div>
+        <div style="font-size:11px;color:var(--mu);">Envíate el recordatorio a ti mismo en WhatsApp</div>
+      </div>
+    </div>
+    <button class="btn" onclick="enviarWhatsApp()" style="background:linear-gradient(135deg,#25d366,#128c7e);">💬 ENVIAR A MI WHATSAPP</button>
+  </div>
+
+  <!-- Opción 3: Notificación navegador -->
+  <div class="card" style="margin-bottom:10px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+      <span style="font-size:24px;">🔔</span>
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--ye);">Notificación del navegador</div>
+        <div style="font-size:11px;color:var(--mu);">Funciona si la app está abierta en pantalla</div>
+      </div>
+    </div>
+    <button class="btn" onclick="activarNotifNavegador()" style="background:linear-gradient(135deg,#b45a00,#7a3a00);">🔔 ACTIVAR NOTIFICACIÓN</button>
+  </div>
+
+  <div id="rec-status" class="hidden" style="margin-top:12px;"></div>
+</div>
+
+</div><!-- /main -->
+
+<!-- Chat input (solo visible en chat) -->
+<div id="chat-bar" class="chat-inp-wrap hidden">
+  <input type="file" id="img-input" accept="image/*" capture="environment" style="display:none;" onchange="analizarFoto(this)"/>
+  <button onclick="document.getElementById('img-input').click()" style="width:44px;height:44px;border-radius:10px;border:1.5px solid #1e3a4a;background:#0b0f16;color:#00e5ff;font-size:20px;cursor:pointer;flex-shrink:0;" title="Analizar alimento con foto">📷</button>
+  <textarea id="chat-input" class="chat-inp" rows="1" placeholder="Pregunta al Coach IA o toma una foto 📷" style="-webkit-text-fill-color:var(--tx)!important;color:var(--tx)!important;background:#0e1117!important;-webkit-box-shadow:inset 0 0 0 1000px #0e1117!important;box-shadow:inset 0 0 0 1000px #0e1117!important;" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
+  <button class="send-btn" onclick="sendMsg()">➤</button>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// STORAGE - Todo se guarda en localStorage
+// ═══════════════════════════════════════════════════
+function save(key, val) { try { localStorage.setItem('ng_'+key, typeof val==='object'?JSON.stringify(val):val); } catch(e){} }
+function load(key, def) { try { const v=localStorage.getItem('ng_'+key); if(v===null) return def; try{return JSON.parse(v);}catch{return v;} } catch(e){ return def; } }
+
+// ═══════════════════════════════════════════════════
+// ESTADO
+// ═══════════════════════════════════════════════════
+let obj = load('obj','tonificar');
+let nivel = load('nivel','novato');
+let listo = load('listo',false);
+let diasRec = load('diasRec',[]);
+let chatHistory = load('chatHistory',[]);
+let recInterval = null;
+
+// ═══════════════════════════════════════════════════
+// EJERCICIOS DB
+// ═══════════════════════════════════════════════════
+const EX_DB = {
+  'Pecho':['Press de banca plano','Press de banca inclinado','Press de banca declinado','Aperturas con mancuernas','Aperturas en polea','Fondos en paralelas','Pull-over','Press con mancuernas','Crossover en polea'],
+  'Espalda':['Jalón al pecho','Remo con barra','Remo con mancuerna','Dominadas','Peso muerto','Remo en polea baja','Pull-over en polea','Rack pull','Hiperextensiones'],
+  'Bíceps':['Curl con barra','Curl con mancuernas','Curl en polea baja','Curl martillo','Curl concentrado','Curl en banco Scott','Curl inclinado'],
+  'Tríceps':['Press francés','Extensión en polea alta','Fondos en banco','Press cerrado','Patada de tríceps','Extensión sobre cabeza','Extensión con mancuerna'],
+  'Piernas':['Sentadilla','Sentadilla sumo','Prensa de piernas','Extensión de cuádriceps','Curl femoral','Peso muerto rumano','Zancadas','Sentadilla búlgara','Hack squat'],
+  'Glúteos':['Hip thrust','Hip thrust con barra','Patada de glúteo en polea','Abductores en máquina','Aductores en máquina','Sentadilla sumo profunda','Peso muerto sumo'],
+  'Hombros':['Press militar','Elevaciones laterales','Elevaciones frontales','Pájaro / Elevaciones posteriores','Press Arnold','Remo al mentón','Elevaciones en polea'],
+  'Abdomen':['Crunch','Crunch en polea','Plancha','Elevación de piernas','Rueda abdominal','Russian twist','Oblicuos en polea','Vacuum'],
+  'Cardio':['Caminadora','Bicicleta estática','Elíptica','Remo ergómetro','Saltar la cuerda','Battle ropes','HIIT','Escaladora'],
+};
+
+const DIAS_SEMANA = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+
+// ═══════════════════════════════════════════════════
+// INIT - Cargar datos guardados
+// ═══════════════════════════════════════════════════
+window.addEventListener('load', () => {
+  // Cargar perfil
+  const campos = ['pn','pe','pp','pa'];
+  campos.forEach(id => { const v=load(id,''); if(v) document.getElementById(id).value=v; });
+  const gen = load('pg','M'); document.getElementById('pg').value=gen;
+  const act = load('pact','1.55'); document.getElementById('pact').value=act;
+
+  // Nivel y objetivo
+  document.querySelectorAll('#nivel-btns .ob').forEach(b=>b.classList.remove('on'));
+  const nb = document.querySelector('#nivel-btns .ob[onclick*="'+nivel+'"]');
+  if(nb) nb.classList.add('on');
+
+  document.querySelectorAll('#obj-btns .ob').forEach(b=>b.classList.remove('on'));
+  const ob = document.querySelector('#obj-btns .ob[onclick*="'+obj+'"]');
+  if(ob) ob.classList.add('on');
+
+  // Greeting
+  const n=load('pn','');
+  if(n) document.getElementById('greet').textContent='HOLA, '+n.toUpperCase();
+
+  if(listo) { calcS(); renderNut(); showSaveBadge(); }
+
+  // Rutina
+  renderRutina();
+
+  // Chat history
+  renderChatHistory();
+
+  // Alarma
+  const rh=load('rec-hora',''); if(rh) document.getElementById('rec-hora').value=rh;
+  const rm=load('rec-msg',''); if(rm) document.getElementById('rec-msg').value=rm;
+  diasRec.forEach(d => {
+    document.querySelectorAll('#dias-sel .ob').forEach(btn=>{ if(btn.textContent===d) btn.classList.add('on'); });
+  });
+  if(rh && diasRec.length && Notification && Notification.permission==='granted') iniciarRec();
+
+  // Welcome chat message
+  if(chatHistory.length===0) {
+    const welcome = {role:'assistant', text:'¡Hola! 💪 Soy tu Coach NatyGym. Soy experto en entrenamiento, nutrición, suplementación y todo lo relacionado con el gym. ¿En qué te puedo ayudar hoy?'};
+    chatHistory.push(welcome);
+    save('chatHistory', chatHistory);
+    renderChatHistory();
+  }
+});
+
+// ═══════════════════════════════════════════════════
+// AUTO SAVE
+// ═══════════════════════════════════════════════════
+function autoSave() {
+  ['pn','pe','pp','pa'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) save(id, el.value);
+  });
+  save('pg', document.getElementById('pg').value);
+  save('pact', document.getElementById('pact').value);
+  const n=document.getElementById('pn').value;
+  document.getElementById('greet').textContent = n?'HOLA, '+n.toUpperCase():'TU ENTRENADOR PERSONAL';
+}
+
+function showSaveBadge() {
+  const b=document.getElementById('save-badge');
+  b.style.display='inline-block';
+  setTimeout(()=>b.style.display='none', 2000);
+}
+
+function setObj(o, btn) {
+  obj=o; save('obj',o);
+  document.querySelectorAll('#obj-btns .ob').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function setNivel(n, btn) {
+  nivel=n; save('nivel',n);
+  document.querySelectorAll('#nivel-btns .ob').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+function goTab(id, btn) {
+  document.querySelectorAll('[id^="tab-"]').forEach(t=>t.classList.add('hidden'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById('tab-'+id).classList.remove('hidden');
+  if(btn) btn.classList.add('on');
+  document.getElementById('chat-bar').classList.toggle('hidden', id!=='chat');
+  document.getElementById('main-content').style.paddingBottom = id==='chat'?'80px':'80px';
+}
+
+function toggleBlk(head) {
+  const b=head.nextElementSibling, a=head.querySelector('.ar');
+  b.classList.toggle('op'); a.classList.toggle('op');
+}
+
+// ═══════════════════════════════════════════════════
+// CÁLCULO MÉTRICAS
+// ═══════════════════════════════════════════════════
+function calcS() {
+  const peso=parseFloat(document.getElementById('pp').value);
+  const alt=parseFloat(document.getElementById('pa').value);
+  const edad=parseFloat(document.getElementById('pe').value);
+  const gen=document.getElementById('pg').value;
+  const act=parseFloat(document.getElementById('pact').value);
+  if(!peso||!alt){document.getElementById('metricas').classList.add('hidden');return;}
+
+  const h=alt/100, imc=peso/(h*h), imcR=imc.toFixed(1);
+  const piMin=(18.5*h*h).toFixed(1), piMax=(24.9*h*h).toFixed(1), piIdeal=(21.7*h*h).toFixed(1);
+  let tmb=0;
+  if(edad) tmb=gen==='F'?447.6+9.2*peso+3.1*alt-4.3*edad:88.4+13.4*peso+4.8*alt-5.7*edad;
+  const tdee=tmb?Math.round(tmb*act):0; tmb=Math.round(tmb);
+
+  let ic='var(--gr)', it='Normal ✓';
+  if(imc<18.5){ic='#60a5fa';it='Bajo peso';}
+  else if(imc>=25&&imc<30){ic='var(--ye)';it='Sobrepeso';}
+  else if(imc>=30){ic='var(--re)';it='Obesidad';}
+
+  document.getElementById('s-imc').textContent=imcR;
+  document.getElementById('s-imc').style.color=ic;
+  document.getElementById('s-imc-l').textContent=it;
+  document.getElementById('s-imc-l').style.color=ic;
+  document.getElementById('s-ideal').textContent=piIdeal;
+  document.getElementById('s-ideal-r').textContent='Rango: '+piMin+'–'+piMax+' kg';
+  document.getElementById('s-tmb').textContent=tmb||'—';
+  document.getElementById('s-tdee').textContent=tdee||'—';
+  document.getElementById('s-imc-m').textContent='Tu IMC es '+imcR+' — '+it;
+  document.getElementById('s-imc-m').style.color=ic;
+  document.getElementById('imc-dot').style.left=Math.min(Math.max(((imc-10)/30)*100,2),98)+'%';
+  document.getElementById('metricas').classList.remove('hidden');
+
+  const nObj={bajar:'Bajar de peso',tonificar:'Tonificar',musculo:'Ganar músculo',resistencia:'Resistencia',salud:'Salud general'};
+  const nNiv={novato:'Principiante',intermedio:'Intermedio',avanzado:'Avanzado'};
+  document.getElementById('plan-asignado').innerHTML=`<div class="it">🎯 Tu perfil</div><div class="ix">Peso: <strong style="color:var(--tx);">${peso}kg</strong> · Objetivo: <strong style="color:var(--tx);">${nObj[obj]}</strong> · Nivel: <strong style="color:var(--tx);">${nNiv[nivel]}</strong><br>Calorías recomendadas: <strong style="color:var(--c);">${tdee} kcal/día</strong></div>`;
+}
+
+function guardar() {
+  autoSave(); calcS();
+  listo=true; save('listo',true);
+  renderNut();
+  showSaveBadge();
+  goTab('rutina', document.querySelectorAll('.nb')[1]);
+}
+
+// ═══════════════════════════════════════════════════
+// RUTINA MANUAL
+// ═══════════════════════════════════════════════════
+function getRutinaData() { return load('rutinaData', {}); }
+function saveRutinaData(data) { save('rutinaData', data); }
+
+function renderRutina() {
+  const cont = document.getElementById('rutina-dias');
+  cont.innerHTML = '';
+  const rutinaData = getRutinaData();
+
+  DIAS_SEMANA.forEach((dia, di) => {
+    const ejercicios = rutinaData[dia] || [];
+    const dc = document.createElement('div');
+    dc.className = 'dc';
+    dc.innerHTML = `
+      <div class="dh" onclick="toggleBlk(this)">
+        <div>
+          <div class="dt">${dia}</div>
+          <div class="ds">${ejercicios.length>0 ? ejercicios.length+' ejercicio(s)' : 'Sin ejercicios aún'}</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="ar">▼</span>
+        </div>
+      </div>
+      <div class="db">
+        <div id="ex-list-${dia}"></div>
+        <button class="btn-sm" style="width:100%;margin-top:8px;" onclick="addEjercicio('${dia}')">+ Agregar ejercicio</button>
+      </div>`;
+    cont.appendChild(dc);
+    renderEjerciciosDia(dia, ejercicios);
+  });
+}
+
+function renderEjerciciosDia(dia, ejercicios) {
+  const cont = document.getElementById('ex-list-'+dia);
+  if(!cont) return;
+  cont.innerHTML = '';
+  if(ejercicios.length===0) {
+    cont.innerHTML='<div style="text-align:center;color:var(--mu);font-size:12px;padding:10px;">Toca "+ Agregar ejercicio" para comenzar</div>';
+    return;
+  }
+  ejercicios.forEach((ex, i) => {
+    const div = document.createElement('div');
+    div.className = 'ex-row';
+    div.innerHTML = `
+      <div class="ex-row-head">
+        <div style="display:flex;align-items:center;">
+          <span class="ex-num">${i+1}</span>
+          <div>
+            <div style="font-size:13px;font-weight:600;color:var(--tx);">${ex.nombre}</div>
+            <div style="font-size:10px;color:var(--mu);">${ex.grupo}</div>
+          </div>
+        </div>
+        <button class="btn-red" onclick="eliminarEjercicio('${dia}',${i})">✕</button>
+      </div>
+      <div class="g3">
+        <div>
+          <div class="fl">Series</div>
+          <input type="number" class="fi" placeholder="3" value="${ex.series||''}" style="font-size:14px;padding:7px 8px;"
+            onchange="updateEjercicio('${dia}',${i},'series',this.value)"/>
+        </div>
+        <div>
+          <div class="fl">Reps</div>
+          <input type="number" class="fi" placeholder="12" value="${ex.reps||''}" style="font-size:14px;padding:7px 8px;"
+            onchange="updateEjercicio('${dia}',${i},'reps',this.value)"/>
+        </div>
+        <div>
+          <div class="fl">Peso (kg)</div>
+          <input type="number" class="fi" placeholder="0" value="${ex.peso||''}" style="font-size:14px;padding:7px 8px;color:var(--c)!important;-webkit-text-fill-color:var(--c)!important;"
+            onchange="updateEjercicio('${dia}',${i},'peso',this.value)"/>
+        </div>
+      </div>
+      <div style="margin-top:6px;">
+        <div class="fl">Nota</div>
+        <input type="text" class="fi" placeholder="Observación..." value="${ex.nota||''}" style="font-size:13px;padding:7px 8px;"
+          onchange="updateEjercicio('${dia}',${i},'nota',this.value)"/>
+      </div>`;
+    cont.appendChild(div);
+  });
+}
+
+function addEjercicio(dia) {
+  // Show exercise picker modal
+  showExPicker(dia);
+}
+
+function showExPicker(dia) {
+  // Remove existing modal
+  const existing = document.getElementById('ex-modal');
+  if(existing) existing.remove();
+
+  const modal = document.createElement('div');
+  modal.id = 'ex-modal';
+  modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:999;display:flex;align-items:flex-end;justify-content:center;';
+  
+  let gruposHTML = Object.entries(EX_DB).map(([grupo, lista]) => `
+    <div style="background:#0b0f16;border:1px solid #1a2e3a;border-radius:10px;margin-bottom:8px;overflow:hidden;">
+      <div style="padding:11px 14px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;color:var(--c);display:flex;justify-content:space-between;"
+        onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+        ${grupo} <span style="color:var(--mu);font-size:12px;">▼</span>
+      </div>
+      <div style="display:none;">
+        ${lista.map(ej=>`<div style="padding:10px 16px;cursor:pointer;font-size:13px;color:#7ab3c3;border-top:1px solid #0f1e28;"
+          onclick="selectEjercicio('${dia}','${grupo}','${ej.replace(/'/g,"\\'")}');document.getElementById('ex-modal').remove();">
+          + ${ej}
+        </div>`).join('')}
+      </div>
+    </div>`).join('');
+
+  modal.innerHTML = `
+    <div style="background:#0d1821;border-radius:20px 20px 0 0;width:100%;max-width:500px;max-height:80vh;overflow-y:auto;padding:20px 16px 30px;">
+      <div style="width:40px;height:4px;background:#333;border-radius:2px;margin:0 auto 16px;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--c);">SELECCIONA EJERCICIO</div>
+        <button onclick="document.getElementById('ex-modal').remove()" style="background:none;border:none;color:#666;font-size:24px;cursor:pointer;">×</button>
+      </div>
+      ${gruposHTML}
+    </div>`;
+  document.body.appendChild(modal);
+}
+
+function selectEjercicio(dia, grupo, nombre) {
+  const data = getRutinaData();
+  if(!data[dia]) data[dia]=[];
+  data[dia].push({nombre, grupo, series:'', reps:'', peso:'', nota:''});
+  saveRutinaData(data);
+  renderRutina();
+  // Re-open the day
+  setTimeout(()=>{
+    const heads = document.querySelectorAll('.dh');
+    heads.forEach(h=>{ if(h.querySelector('.dt').textContent===dia) { const b=h.nextElementSibling; if(!b.classList.contains('op')){b.classList.add('op');h.querySelector('.ar').classList.add('op');} } });
+  },100);
+}
+
+function updateEjercicio(dia, idx, campo, val) {
+  const data = getRutinaData();
+  if(data[dia]&&data[dia][idx]) {
+    data[dia][idx][campo]=val;
+    saveRutinaData(data);
+  }
+}
+
+function eliminarEjercicio(dia, idx) {
+  const data = getRutinaData();
+  if(data[dia]) { data[dia].splice(idx,1); saveRutinaData(data); }
+  renderRutina();
+  setTimeout(()=>{
+    const heads = document.querySelectorAll('.dh');
+    heads.forEach(h=>{ if(h.querySelector('.dt').textContent===dia) { const b=h.nextElementSibling; if(!b.classList.contains('op')){b.classList.add('op');h.querySelector('.ar').classList.add('op');} } });
+  },100);
+}
+
+function addEjercicioRapido() { showExPicker('Lunes'); }
+
+// ═══════════════════════════════════════════════════
+// NUTRICIÓN
+// ═══════════════════════════════════════════════════
+function renderNut() {
+  const dw=document.getElementById('nut-warn'), db=document.getElementById('nut-body');
+  if(!listo){dw.classList.remove('hidden');db.classList.add('hidden');return;}
+  dw.classList.add('hidden');db.classList.remove('hidden');
+
+  const peso=parseFloat(load('pp',70));
+  const tdeeEl=document.getElementById('s-tdee');
+  const tdee=tdeeEl?parseInt(tdeeEl.textContent)||2000:2000;
+  const nut=getNutricion(peso,tdee,obj);
+
+  document.getElementById('nut-sum').innerHTML=`
+    <div style="font-family:'Barlow Condensed',sans-serif;font-size:14px;color:var(--gr);margin-bottom:5px;letter-spacing:1px;">🥗 PLAN NUTRICIONAL — ${nut.meta} kcal/día</div>
+    <div style="font-size:11px;color:#7acc8a;margin-bottom:8px;">${nut.nota}</div>
+    <div style="display:flex;gap:6px;">
+      <div style="flex:1;background:#0d1820;border-radius:8px;padding:6px;text-align:center;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;color:var(--re);">${nut.prot}g</div><div style="font-size:9px;color:var(--mu);text-transform:uppercase;">Proteína</div></div>
+      <div style="flex:1;background:#0d1820;border-radius:8px;padding:6px;text-align:center;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;color:var(--ye);">${nut.carb}g</div><div style="font-size:9px;color:var(--mu);text-transform:uppercase;">Carbos</div></div>
+      <div style="flex:1;background:#0d1820;border-radius:8px;padding:6px;text-align:center;"><div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;color:var(--c);">${nut.gras}g</div><div style="font-size:9px;color:var(--mu);text-transform:uppercase;">Grasas</div></div>
+    </div>`;
+
+  const cont=document.getElementById('nut-comidas'); cont.innerHTML='';
+  nut.comidas.forEach((c,i)=>{
+    const div=document.createElement('div'); div.className='mc';
+    div.innerHTML=`<div class="mh" onclick="toggleBlk(this)">
+      <div><div class="mt">${c.tipo}</div><div class="mk">${c.kcal}</div></div>
+      <span class="ar${i===0?' op':''}">▼</span></div>
+    <div class="mb${i===0?' op':''}">
+      ${c.alimentos.map(a=>`<div class="fr"><div class="fn">• ${a.n}</div>${a.i?'<div class="fi2">'+a.i+'</div>':''}</div>`).join('')}
+    </div>`;
+    cont.appendChild(div);
+  });
+
+  document.getElementById('nut-tip').innerHTML=`<div class="tit">💡 Claves nutricionales</div><div class="ttx">${nut.tips.join('<br><br>')}</div>`;
+}
+
+function getNutricion(peso,tdee,obj) {
+  const t=parseInt(tdee)||2000;
+  let meta, nota;
+  if(obj==='bajar'){meta=t-400;nota='Déficit de 400 kcal/día → pierdes ~0.5kg/semana';}
+  else if(obj==='musculo'){meta=t+400;nota='Superávit de 400 kcal/día → ganas masa muscular';}
+  else{meta=t;nota='Mantenimiento calórico para tonificar y definir';}
+  const protG=obj==='musculo'?Math.round(peso*2):Math.round(peso*1.8);
+  const carbG=Math.round((meta*(obj==='bajar'?0.35:obj==='musculo'?0.50:0.45))/4);
+  const grasG=Math.round((meta*0.25)/9);
+  return {
+    nota, meta:Math.round(meta), prot:protG, carb:carbG, gras:grasG,
+    comidas:[
+      {tipo:'🌅 Desayuno',kcal:Math.round(meta*0.25)+' kcal',alimentos:
+        obj==='musculo'?[{n:'Avena con leche entera',i:'1.5 tazas'},{n:'4 huevos completos',i:'proteína + grasas anabólicas'},{n:'Banano grande',i:''},{n:'Mantequilla de maní',i:'1 cda'}]:
+        obj==='bajar'?[{n:'Avena en agua',i:'1 taza'},{n:'4 claras + 1 yema',i:'proteína magra'},{n:'Fruta pequeña',i:'fresas, papaya o melón'}]:
+        [{n:'3 huevos revueltos',i:''},{n:'Pan integral',i:'2 rebanadas'},{n:'Aguacate ¼',i:''},{n:'Fruta',i:'1 porción'}]
+      },
+      {tipo:'🍎 Media mañana',kcal:Math.round(meta*0.10)+' kcal',alimentos:
+        obj==='musculo'?[{n:'Batido de proteína con leche',i:'1-2 scoops'},{n:'Pan integral con queso',i:''}]:
+        obj==='bajar'?[{n:'Manzana o pera',i:''},{n:'10 almendras',i:'30g'}]:
+        [{n:'Yogur natural',i:'150g'},{n:'Fruta + nueces',i:''}]
+      },
+      {tipo:'☀️ Almuerzo',kcal:Math.round(meta*0.30)+' kcal',alimentos:
+        obj==='musculo'?[{n:'Carne/pollo',i:Math.round(peso*1.3)+'g'},{n:'Arroz blanco',i:'1.5 tazas'},{n:'Frijoles',i:'¾ taza'},{n:'Aguacate ½',i:''}]:
+        obj==='bajar'?[{n:'Pechuga de pollo',i:'160g a la plancha'},{n:'Arroz integral o quinoa',i:'½ taza'},{n:'Ensalada grande',i:'sin límite'},{n:'Aguacate ¼',i:''}]:
+        [{n:'Proteína variada',i:'150g'},{n:'Arroz o papa',i:'¾ taza'},{n:'Verduras',i:'abundantes'},{n:'Legumbres',i:'½ taza'}]
+      },
+      {tipo:'🥤 Pre-entreno',kcal:Math.round(meta*0.10)+' kcal',alimentos:
+        obj==='musculo'?[{n:'Banano + batido proteína',i:'30 min antes'},{n:'Café negro',i:'opcional'}]:
+        obj==='bajar'?[{n:'Yogur griego sin azúcar',i:'150g'},{n:'Café negro',i:'quema grasa natural'}]:
+        [{n:'Banano o dátiles',i:'energía 30 min antes'},{n:'Agua o electrolitos',i:''}]
+      },
+      {tipo:'🌙 Cena',kcal:Math.round(meta*0.25)+' kcal',alimentos:
+        obj==='musculo'?[{n:'Proteína completa',i:'200g pollo/res/huevos'},{n:'Papa o arroz',i:'1 taza'},{n:'Vegetales',i:'abundantes'}]:
+        obj==='bajar'?[{n:'Pescado blanco o atún',i:'150g'},{n:'Vegetales al vapor',i:'sin límite'},{n:'Camote',i:'100g'}]:
+        [{n:'Proteína ligera',i:'130g'},{n:'Verduras',i:'abundantes'},{n:'Carbohidrato moderado',i:'½ taza'}]
+      },
+    ],
+    tips:[
+      '💧 Agua: '+Math.round(peso*0.035)+' litros diarios',
+      '🥩 Proteína meta: '+protG+'g/día ('+Math.round(protG/5)+'g por comida aprox.)',
+      obj==='bajar'?'✂️ Elimina: azúcares, bebidas azucaradas, harinas blancas, frituras':
+      obj==='musculo'?'🍚 Come aunque no tengas hambre. Sin superávit no hay crecimiento muscular':
+      '⚖️ Alimentos reales, nada ultraprocesado. 80% calidad, 20% flexibilidad',
+    ],
+  };
+}
+
+// ═══════════════════════════════════════════════════
+// CHAT IA COACH
+// ═══════════════════════════════════════════════════
+function renderChatHistory() {
+  const cont = document.getElementById('chat-msgs');
+  cont.innerHTML = '';
+  chatHistory.forEach(msg => appendBubble(msg.role, msg.text, false));
+  cont.scrollTop = cont.scrollHeight;
+}
+
+function appendBubble(role, text, scroll=true) {
+  const cont = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = role==='user'?'msg-u':'msg-a';
+  div.innerHTML = '<div class="bubble-'+(role==='user'?'u':'a')+'">'+text.replace(/\n/g,'<br>')+'</div>';
+  cont.appendChild(div);
+  if(scroll) cont.scrollTop = cont.scrollHeight;
+}
+
+function showTyping() {
+  const cont = document.getElementById('chat-msgs');
+  const div = document.createElement('div');
+  div.className = 'msg-a'; div.id = 'typing-ind';
+  div.innerHTML = '<div class="bubble-a"><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>';
+  cont.appendChild(div);
+  cont.scrollTop = cont.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-ind');
+  if(t) t.remove();
+}
+
+async function sendMsg() {
+  const inp = document.getElementById('chat-input');
+  const text = inp.value.trim();
+  if(!text) return;
+  inp.value = '';
+
+  // Add user message
+  chatHistory.push({role:'user', text});
+  save('chatHistory', chatHistory);
+  appendBubble('user', text);
+  showTyping();
+
+  // Build context with user profile
+  const nombre=load('pn','');
+  const peso=load('pp','');
+  const altura=load('pa','');
+  const edad=load('pe','');
+  const gen=load('pg','M')==='M'?'masculino':'femenino';
+  const nObj={bajar:'bajar de peso',tonificar:'tonificar',musculo:'ganar músculo',resistencia:'mejorar resistencia',salud:'salud general'};
+  const nNiv={novato:'principiante (menos de 3 meses)',intermedio:'intermedio (3-12 meses)',avanzado:'avanzado (más de 1 año)'};
+
+  const systemPrompt = `Eres un coach experto en fitness llamado Coach NatyGym. Eres experto en entrenamiento con pesas, nutrición deportiva, suplementación, pérdida de grasa, ganancia muscular, cardio y bienestar general. Respondes siempre en español, de forma clara, motivadora y práctica. Tus respuestas son concisas pero completas.
+
+Datos del usuario:
+- Nombre: ${nombre||'no especificado'}
+- Género: ${gen}
+- Edad: ${edad||'no especificado'} años
+- Peso: ${peso||'no especificado'} kg
+- Altura: ${altura||'no especificado'} cm
+- Objetivo: ${nObj[obj]||obj}
+- Nivel: ${nNiv[nivel]||nivel}
+
+Usa estos datos para personalizar tus respuestas cuando sea relevante. Sé directo y práctico.`;
+
+  // Last 10 messages for context
+  const msgs = chatHistory.slice(-10).map(m=>({role:m.role==='user'?'user':'assistant', content:m.text}));
+
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'Authorization':'Bearer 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'
+      },
+      body:JSON.stringify({
+        model:'llama-3.3-70b-versatile',
+        max_tokens:1000,
+        messages:[{role:'system',content:systemPrompt},...msgs.map(m=>({role:m.role,content:m.content}))],
+      })
+    });
+    const data = await res.json();
+    const reply = data.choices?.[0]?.message?.content||'No pude responder. Intenta de nuevo.';
+    removeTyping();
+    chatHistory.push({role:'assistant', text:reply});
+    save('chatHistory', chatHistory);
+    appendBubble('assistant', reply);
+  } catch(e) {
+    removeTyping();
+    const err='Error de conexión. Verifica tu internet e intenta de nuevo.';
+    chatHistory.push({role:'assistant', text:err});
+    save('chatHistory', chatHistory);
+    appendBubble('assistant', err);
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// ALARMA
+// ═══════════════════════════════════════════════════
+function saveRec() {
+  save('rec-hora', document.getElementById('rec-hora').value);
+  save('rec-msg', document.getElementById('rec-msg').value);
+}
+
+function updateRecPreview() { /* preview update placeholder */ }
+
+function toggleDia(btn, dia) {
+  btn.classList.toggle('on');
+  if(diasRec.includes(dia)) diasRec=diasRec.filter(d=>d!==dia);
+  else diasRec.push(dia);
+  save('diasRec', diasRec);
+}
+
+function validarRec() {
+  const hora=document.getElementById('rec-hora').value;
+  const st=document.getElementById('rec-status');
+  if(!hora){
+    st.className='warn';st.classList.remove('hidden');
+    st.innerHTML='<div class="wt">⚠️ Selecciona una hora primero</div>';
+    return false;
+  }
+  return true;
+}
+
+function abrirCalendario() {
+  if(!validarRec()) return;
+  const hora=document.getElementById('rec-hora').value;
+  const msg=document.getElementById('rec-msg').value||'¡Hora de entrenar! 💪 NATYGYM';
+  const dias=diasRec.length>0?diasRec.join(', '):'todos los días';
+  const [hh,mm]=hora.split(':').map(Number);
+
+  // Format for calendar ICS
+  const now=new Date();
+  const year=now.getFullYear();
+  const month=String(now.getMonth()+1).padStart(2,'0');
+  const day=String(now.getDate()+1).padStart(2,'0');
+  const hhS=String(hh).padStart(2,'0');
+  const mmS=String(mm).padStart(2,'0');
+
+  const dtStart=year+month+day+'T'+hhS+mmS+'00';
+  const hh2=String(hh+1).padStart(2,'0');
+  const dtEnd=year+month+day+'T'+hh2+mmS+'00';
+
+  // Build ICS
+  const ics=`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NatyGym//ES
+BEGIN:VEVENT
+DTSTART:${dtStart}
+DTEND:${dtEnd}
+SUMMARY:💪 NATYGYM - Hora de entrenar
+DESCRIPTION:${msg} | Días: ${dias}
+RRULE:FREQ=WEEKLY;BYDAY=${getRRuleDays()}
+BEGIN:VALARM
+TRIGGER:-PT30M
+ACTION:DISPLAY
+DESCRIPTION:30 min para entrenar - NATYGYM 💪
+END:VALARM
+END:VEVENT
+END:VCALENDAR`;
+
+  const blob=new Blob([ics],{type:'text/calendar'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='natygym-entrenamiento.ics';
+  a.click();
+  URL.revokeObjectURL(url);
+
+  const st=document.getElementById('rec-status');
+  st.className='tip';st.classList.remove('hidden');
+  st.innerHTML='<div class="tit">✅ Archivo descargado</div><div class="ttx">Abre el archivo <strong>natygym-entrenamiento.ics</strong> desde tus Descargas. Tu celular lo importará automáticamente al calendario con alarma 30 min antes.</div>';
+}
+
+function getRRuleDays() {
+  const map={'Lun':'MO','Mar':'TU','Mié':'WE','Jue':'TH','Vie':'FR','Sáb':'SA','Dom':'SU'};
+  if(diasRec.length===0) return 'MO,TU,WE,TH,FR';
+  return diasRec.map(d=>map[d]||'MO').join(',');
+}
+
+function enviarWhatsApp() {
+  if(!validarRec()) return;
+  const hora=document.getElementById('rec-hora').value;
+  const msg=document.getElementById('rec-msg').value||'¡Hora de entrenar! 💪';
+  const dias=diasRec.length>0?diasRec.join(', '):'cada día';
+  const nombre=load('pn','Campeón');
+  const texto=`🏋️ *RECORDATORIO NATYGYM*
+
+¡Hola ${nombre}! 💪
+
+⏰ Hora de entreno: *${hora}*
+📅 Días: *${dias}*
+
+💬 ${msg}
+
+_Configura una alarma en tu celular para esta hora y ¡a romperla en el gym!_ 🔥`;
+  const url='https://wa.me/?text='+encodeURIComponent(texto);
+  window.open(url,'_blank');
+}
+
+function activarNotifNavegador() {
+  if(!validarRec()) return;
+  const hora=document.getElementById('rec-hora').value;
+  const msg=document.getElementById('rec-msg').value||'¡Es hora de entrenar! 💪';
+  const st=document.getElementById('rec-status');
+  if(!('Notification' in window)){
+    st.className='warn';st.classList.remove('hidden');
+    st.innerHTML='<div class="wt">⚠️ Tu navegador no soporta notificaciones</div>';
+    return;
+  }
+  Notification.requestPermission().then(p=>{
+    if(p==='granted'){
+      iniciarRec(hora,msg);
+      st.className='tip';st.classList.remove('hidden');
+      st.innerHTML='<div class="tit">✅ Notificación activada</div><div class="ttx">Recibirás una notificación a las <strong>'+hora+'</strong> los días: <strong>'+diasRec.join(', ')+'</strong><br><br>⚠️ Mantén la app abierta en segundo plano para que funcione.</div>';
+    } else {
+      st.className='warn';st.classList.remove('hidden');
+      st.innerHTML='<div class="wt">⚠️ Permiso denegado</div><div class="wx">Ve a Ajustes → Chrome → Notificaciones y actívalas para este sitio.</div>';
+    }
+  });
+}
+
+function iniciarRec(hora, msg) {
+  if(recInterval) clearInterval(recInterval);
+  if(!hora) hora=load('rec-hora','');
+  if(!hora) return;
+  if(!msg) msg=load('rec-msg','¡Es hora de entrenar! 💪');
+  const [hh,mm]=hora.split(':').map(Number);
+  const mapa={0:'Dom',1:'Lun',2:'Mar',3:'Mié',4:'Jue',5:'Vie',6:'Sáb'};
+  recInterval=setInterval(()=>{
+    const n=new Date();
+    const minAhora=n.getHours()*60+n.getMinutes();
+    const minRec=hh*60+mm;
+    const dias=load('diasRec',[]);
+    if(dias.includes(mapa[n.getDay()])&&minAhora===minRec){
+      new Notification('⏰ NATYGYM — ¡A entrenar!',{body:msg,icon:'https://cdn-icons-png.flaticon.com/512/2936/2936886.png'});
+    }
+  },60000);
+}
+
+// ═══════════════════════════════════════════════════
+// ANÁLISIS DE ALIMENTOS CON FOTO
+// ═══════════════════════════════════════════════════
+async function analizarFoto(input) {
+  if (!input.files || !input.files[0]) return;
+  const file = input.files[0];
+  input.value = '';
+
+  // Mostrar preview en chat
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    const base64 = e.target.result;
+    const base64Data = base64.split(',')[1];
+    const mimeType = file.type || 'image/jpeg';
+
+    // Mostrar imagen en chat
+    const cont = document.getElementById('chat-msgs');
+    const imgDiv = document.createElement('div');
+    imgDiv.className = 'msg-u';
+    imgDiv.innerHTML = `<div style="background:linear-gradient(135deg,#00b4d8,#0077b6);border-radius:16px 16px 4px 16px;overflow:hidden;max-width:70%;">
+      <img src="${base64}" style="width:100%;max-width:220px;display:block;border-radius:14px 14px 2px 2px;"/>
+      <div style="padding:6px 10px;font-size:12px;color:#fff;font-family:'Barlow',sans-serif;">📷 Analizando alimento...</div>
+    </div>`;
+    cont.appendChild(imgDiv);
+    cont.scrollTop = cont.scrollHeight;
+
+    showTyping();
+
+    // Contexto del usuario
+    const peso = load('pp', '');
+    const obj = load('obj', 'tonificar');
+    const nObj = {bajar:'bajar de peso',tonificar:'tonificar',musculo:'ganar músculo',resistencia:'resistencia',salud:'salud general'};
+    const nombre = load('pn', '');
+
+    const prompt = `Eres un nutricionista deportivo experto. Analiza este alimento en la imagen y proporciona:
+
+1. 🍽️ **¿Qué es?** — Identifica el alimento o plato
+2. 📊 **Calorías estimadas** — Cantidad aproximada
+3. 💪 **Macronutrientes** — Proteínas, carbohidratos y grasas (en gramos aprox.)
+4. ✅ **¿Es bueno para mí?** — Evalúa si es apropiado para el objetivo: ${nObj[obj]||obj}${peso ? ' (peso: '+peso+'kg)' : ''}
+5. 💡 **Recomendación** — ¿Cuánto comer? ¿Cuándo? ¿Qué mejorar?
+6. ⚠️ **Alerta** — Si tiene algo que deba evitar
+
+Sé específico, práctico y motivador. Responde en español.${nombre ? ' El usuario se llama '+nombre+'.' : ''}`;
+
+    try {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer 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'
+        },
+        body: JSON.stringify({
+          model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+          max_tokens: 800,
+          messages: [
+            {
+              role: 'user',
+              content: [
+                {
+                  type: 'image_url',
+                  image_url: { url: base64 }
+                },
+                {
+                  type: 'text',
+                  text: prompt
+                }
+              ]
+            }
+          ]
+        })
+      });
+
+      const data = await res.json();
+      let reply = data.choices?.[0]?.message?.content || '';
+
+      if (!reply || reply.length < 10) {
+        // Fallback: usar modelo de texto con descripción
+        reply = await analizarSinVision(prompt);
+      }
+
+      removeTyping();
+      chatHistory.push({ role: 'assistant', text: reply });
+      save('chatHistory', chatHistory);
+      appendBubble('assistant', reply);
+
+    } catch (err) {
+      // Fallback si falla visión
+      try {
+        const reply = await analizarSinVision(prompt);
+        removeTyping();
+        chatHistory.push({ role: 'assistant', text: reply });
+        save('chatHistory', chatHistory);
+        appendBubble('assistant', reply);
+      } catch (e) {
+        removeTyping();
+        const errMsg = '❌ No pude analizar la imagen. Intenta describirme el alimento con texto y te ayudo.';
+        chatHistory.push({ role: 'assistant', text: errMsg });
+        save('chatHistory', chatHistory);
+        appendBubble('assistant', errMsg);
+      }
+    }
+  };
+  reader.readAsDataURL(file);
+}
+
+async function analizarSinVision(contexto) {
+  const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer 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'
+    },
+    body: JSON.stringify({
+      model: 'llama-3.3-70b-versatile',
+      max_tokens: 600,
+      messages: [
+        { role: 'system', content: 'Eres un nutricionista deportivo experto. El usuario te envió una foto de un alimento pero no pude procesarla visualmente. Pídele que te describa qué está comiendo y dale consejos generales sobre nutrición para su objetivo.' },
+        { role: 'user', content: 'No pude ver bien la imagen. Dame consejos.' }
+      ]
+    })
+  });
+  const data = await res.json();
+  return data.choices?.[0]?.message?.content || 'No pude analizar la imagen. Descríbeme qué alimento es y te ayudo.';
+}
+</script>
+</body>
+</html>
